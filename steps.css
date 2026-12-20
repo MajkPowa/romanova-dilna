@@ -1,0 +1,58 @@
+/* Keep the process in the normal scroll track. Pin only when its longest
+   description and the illustration fit together below the navigation. */
+.steps{--bar-height:calc(72px + var(--safe-t));--stride:clamp(230px,40svh,480px)}
+.steps.is-pinned{
+  --panel:calc(100svh - var(--bar-height));
+  position:relative;height:calc(var(--panel) + 3 * var(--stride));padding:0;
+  overflow-anchor:none;
+}
+.steps.is-pinned .split{
+  position:sticky;top:var(--bar-height);height:var(--panel);
+  padding-block:20px calc(20px + var(--safe-b));
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+}
+.steps.is-pinned h2{font-size:clamp(2.4rem,min(4.65vw,7.15svh),5.6rem);margin-block:2.6svh 3.8svh}
+.steps.is-pinned .stages{min-height:var(--list-height,0)}
+.steps.is-pinned summary{padding-block:clamp(10px,1.9svh,20px);min-height:46px}
+.steps.is-pinned .stages p{padding-bottom:clamp(14px,2.2svh,26px);line-height:1.55}
+.steps.is-pinned .products{
+  position:relative;aspect-ratio:auto;width:100%;height:min(38vw,67svh);max-height:100%;
+}
+.steps.is-pinned .products img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transform:translateY(8px) scale(.99);
+  transition:opacity .19s var(--ease),visibility .19s,transform .28s var(--ease);
+}
+.steps.is-pinned .products img.active{transform:none;transition-delay:.07s}
+.steps.is-pinned details[open] summary{color:var(--rust)}
+.steps.is-pinned:not(.measuring) details[open] p{animation:steps-appear .26s .07s var(--ease) both}
+@supports selector(details::details-content){
+  .steps.is-pinned:not(.measuring) details::details-content{
+    block-size:0;overflow:clip;
+    transition:block-size .3s var(--ease),content-visibility .3s allow-discrete;
+  }
+  .steps.is-pinned:not(.measuring) details[open]::details-content{block-size:var(--copy-height)}
+  .steps.is-pinned:not(.measuring) details:not([open]) p{opacity:0}
+}
+@keyframes steps-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.steps.in-flow .split{display:block}
+.steps.in-flow .products{display:none}
+.steps.in-flow .stages{min-height:0}
+.steps.in-flow .stages img{
+  display:block;width:min(78%,330px);height:clamp(124px,24svh,222px);object-fit:contain;
+  margin:4px auto 24px;filter:drop-shadow(0 10px 12px #40270b20);
+}
+@media(min-width:741px){
+  .steps.in-flow .stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+  .steps.in-flow .stages details{border-bottom:0}
+  .steps.in-flow .stages p{padding-inline:0}
+}
+@media(max-width:740px){
+  .steps{--bar-height:calc(64px + var(--safe-t))}
+  .steps.is-pinned .split{justify-content:center;padding-block:12px calc(12px + var(--safe-b))}
+  .steps.is-pinned :is(.eyebrow,h2,.stages){flex:none}
+  .steps.is-pinned h2{font-size:min(9vw,4.7svh);line-height:1.04;margin-block:1.3svh .7svh}
+  .steps.is-pinned .products{flex:none;height:clamp(108px,calc(46svh - 160px),270px);margin:0 auto 2svh;width:90%}
+  .steps.is-pinned summary{padding-block:clamp(9px,1.45svh,16px);min-height:46px}
+  .steps.is-pinned .stages p{line-height:1.44;padding-bottom:1.6svh}
+}

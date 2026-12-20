@@ -19,8 +19,9 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Broušení kuchyňských nožů v Jílovém u Prahy. Spočítejte si cenu a zjistěte, jak nože poslat Romanovi. Nezávazná ukázka návrhu webu.">
   <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="order.css">
+  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="order.css?v=2">
+  <link rel="stylesheet" href="steps.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -135,43 +136,53 @@
   </section>
   <section id="cenik" class="prices">
     <div class="wrap">
-      <div class="eyebrow"><span class="rule"></span>Ceník broušení</div>
-      <h2>Kuchyňské nože<span>.</span></h2>
       <div class="quote split">
-        <figure>
-          <img src="assets/nuz.webp" srcset="assets/phone/nuz.webp 1000w, assets/nuz.webp 2000w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="Kuchyňský nůž s dřevěnou rukojetí, měří se pouze čepel" loading="lazy" width="3000" height="640">
-          <div class="measure"><span>20 cm</span></div>
-          <figcaption>Příklad měření od špičky k&nbsp;patě ostří. Nůž na obrázku vyjde na 100&nbsp;Kč.</figcaption>
-        </figure>
-        <div class="tariff">
-          <div class="price-line"><span>Ocel i keramika</span><strong>5 Kč / cm</strong></div>
-          <div class="price-line"><span>Od 6 kusů</span><strong>−10 %</strong></div>
-          <div class="price-line"><span>Doprava zpět <small>odhad</small></span><strong>139 Kč</strong></div>
-          <p>Odeslání do dílny si hradíte sami. Slevu počítám z&nbsp;ceny broušení.</p>
-          <a class="btn primary" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Spočítat cenu</a>
+        <div class="quote-guide">
+          <div class="eyebrow"><span class="rule"></span>Ceník broušení</div>
+          <h2 id="price-title">Kuchyňské nože<span>.</span></h2>
+          <figure>
+            <img src="assets/nuz.webp" srcset="assets/phone/nuz.webp 1000w, assets/nuz.webp 2000w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="Kuchyňský nůž s dřevěnou rukojetí, měří se pouze čepel" loading="lazy" width="3000" height="640">
+            <div class="measure">
+              <button type="button" aria-label="Upravit délku ostří"><span>18 cm</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button>
+            </div>
+            <figcaption>Měřte od špičky k&nbsp;patě ostří, bez rukojeti.</figcaption>
+          </figure>
         </div>
+        <form class="tariff" id="price-calc" aria-labelledby="price-title">
+          <div class="price-line"><span>Ocel i keramika</span><strong>5 Kč / cm</strong></div>
+          <div id="price-rows"></div>
+          <button type="button" data-rate="add"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Přidat jinou délku</button>
+          <div id="price-summary" aria-live="polite" aria-atomic="true"></div>
+          <button class="btn primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#box"/></svg><span>Pokračovat k doručení</span></button>
+          <p>Odeslání do dílny si hradíte sami. Za broušení zaplatíte až po dokončení práce.</p>
+        </form>
       </div>
       <details class="other">
         <summary>Další nástroje a opravy<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-        <p>Na ostatních nástrojích se domluvíme po telefonu. Online objednávka je určená pro kuchyňské nože.</p>
+        <p>V ukázce si můžete spočítat a objednat broušení kuchyňských nožů. Ostatní nástroje uvádím pro představu o cenách.</p>
         <dl>
-          <dt>Lovecké a outdoorové nože</dt><dd>10 Kč / cm</dd>
-          <dt>Oprava ulomené špičky</dt><dd>80 Kč</dd>
-          <dt>Sekera</dt><dd>120 Kč</dd>
-          <dt>Ploché dláto nebo nůž do hoblíku</dt><dd>80 Kč</dd>
-          <dt>Nůžky pro domácnost</dt><dd>80 Kč</dd>
-          <dt>Zahradnické, krejčovské, kadeřnické a další nůžky</dt><dd>140 Kč</dd>
-          <dt>Nůžky na živý plot</dt><dd>180 Kč</dd>
-          <dt>Elektrický plotostřih</dt><dd>5 Kč / zub</dd>
-          <dt>Lišta do sekačky s vyvážením</dt><dd>100 Kč</dd>
-          <dt>Pilový řetěz</dt><dd>3 Kč / zub</dd>
-          <dt>Seřízení omezovačů</dt><dd>30 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27c6 0 10-1 14-5l4-4-7-7-1 4-5 4c-2 2-4 5-5 8Zm12-15 9-9q1-1 2 0l3 3q1 1 0 2l-9 9m2-7 .2-.2M26 6l.2-.2M8 24l8-7"/></svg>Lovecké a outdoorové nože</dt><dd>10 Kč / cm</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 17 7-7 6 6-7 7-2-2-3 1 1-3zM17 11l8-8q1-1 2 0l2 2q1 1 0 2l-8 8M3 29l2-8 2 1-1 3 3-1 1 2Z M3 13l3 2M8 8l1 3m8 16 2 2"/></svg>Oprava ulomené špičky</dt><dd>80 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(32 16 16)"><path d="M16 5V3h5v2m-5 7v16q0 2 2 2h2q2 0 2-2l-1-16M6 3q8 3 18 2v7q-10-1-18 5Q3 10 6 3Zm3 1q-2 5 0 11"/></g></svg>Sekera</dt><dd>120 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 24 8-8 5 5-8 8q-1 1-3-1l-1-1q-2-2-1-3ZM9 18l5 5m-2-6 3-3-1-2L24 2l6 6-10 10-2-1-3 3m6-15 6 6m-7-1-4 4"/></svg>Ploché dláto nebo nůž do hoblíku</dt><dd>80 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="24" r="4.5"/><circle cx="24" cy="24" r="4.5"/><path d="M11 21 24 3q1 4-2 8l-3 4m2 6-4-5M8 3l6 8m-1 4-3-4Q7 7 8 3m8 11v.2"/></svg>Nůžky pro domácnost</dt><dd>80 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 17C8 14 8 8 12 3q-1 9 7 10M13 13C20 11 22 7 21 3q7 8-3 14M13 16q-8 6-6 13h3q1-7 6-11 5 4 6 11h3q2-7-6-13M13 22h6"/><circle cx="16" cy="15" r="2.5"/></svg>Zahradnické, krejčovské, kadeřnické a další nůžky</dt><dd>140 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m14 16-4-4L6 2l12 13m0 1 4-4 4-10-8 9M15 18l-3 4m5-4 3 4M5 28l5-8 4 2-5 8ZM27 28l-5-8-4 2 5 8Z"/><circle cx="16" cy="16" r="2.3"/></svg>Nůžky na živý plot</dt><dd>180 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m14 18 14-14m-9 5 1 3 3 1m-8 0 1 3 3 1m4-12 1 3 3 1M9 13l10 10M3 24l8-8 5 5-8 8zm3-3-2-2q-2-2 0-4l2-2q2-2 4 0M12 25l2 2"/></svg>Elektrický plotostřih</dt><dd>5 Kč / zub</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-37 16 16)"><path d="M1 12h10q5-2 10 0h10v8H21q-5 2-10 0H1Zm0 5h8l2 3m20-5h-8l-2-3M11 16h.1m9.8 0h.1"/><circle cx="16" cy="16" r="2.3"/></g></svg>Lišta do sekačky s vyvážením</dt><dd>100 Kč</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-32 16 16)"><rect x="1" y="12" width="18" height="8" rx="4"/><path d="M15 12h12a4 4 0 0 1 0 8H15M6 12V6h9l-3 3v3m8 8 4 5 2-5M5 16h.2M15 16h.2M27 16h.2"/></g></svg>Pilový řetěz</dt><dd>3 Kč / zub</dd>
+          <dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27v-8h4l3 4h6v-8h12l-4 4v8ZM4 10V4h24v6Zm4 0 3-6m4 6 3-6m4 6 3-6M6 10v5m-2-2 2 2 2-2"/></svg>Seřízení omezovačů</dt><dd>30 Kč</dd>
         </dl><p>Chirurgické nástroje nebrousím.</p>
       </details>
     </div>
   </section>
   <section class="end">
     <picture><source media="(max-width:740px) and (orientation:portrait)" srcset="assets/phone/tomato.webp"><img src="assets/tomato.webp" alt="" loading="lazy" decoding="async" width="1942" height="809"></picture>
+    <video class="slice" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture
+      data-wide="assets/rez.mp4" data-small="assets/phone/rez.mp4"></video>
+    <button type="button" class="slice-control circle" aria-label="Přehrát řez rajčetem" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4.5 19 12 7 19.5Z"/><path class="pause" d="M8 5v14m8-14v14"/></svg>
+    </button>
     <div class="wrap">
       <h2>Zase krájí<br>zlehka<span>.</span></h2>
       <a class="btn primary" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#box"/></svg>Objednat broušení</a>
@@ -191,6 +202,7 @@
     </div>
   </div>
 </footer>
-<script src="order.js"></script>
-<script src="site.js"></script>
+<script src="order.js?v=2"></script>
+<script src="site.js?v=2"></script>
+<script src="steps.js?v=2"></script>
 </body></html>

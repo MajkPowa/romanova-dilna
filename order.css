@@ -350,3 +350,142 @@ dialog.ro-dialog {
   .ro-dialog > .ro-actions .ro-text svg { display: none; }
   .ro-dialog .ro-capacity button { width: 100%; }
 }
+
+/* The price calculator and its measuring guide share the shop's dark palette. */
+.prices .quote-guide, .prices .tariff { min-width: 0; }
+.prices .quote-guide h2 { font-size: clamp(2.4rem, 5vw, 6.2rem); margin-bottom: clamp(24px, 3.2vw, 54px); }
+.prices .measure button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 14px;
+  background: #191714;
+  font-weight: 680;
+}
+.prices .measure button span { position: static; transform: none; padding: 0; background: none; }
+.prices .measure button .icon { width: 16px; height: 16px; }
+.prices .tariff { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.tariff .price-line { padding-top: 0; margin-bottom: 18px; }
+.tariff .price-line strong { color: var(--copper); }
+.tariff .ro-item { display: flex; gap: 12px; align-items: end; margin-top: 12px; }
+.tariff .ro-item > label { flex: 1 1 46%; min-width: 0; }
+.tariff .ro-item > div { flex: 1 1 54%; min-width: 134px; }
+.tariff .ro-item label { display: block; font-size: .94rem; font-weight: 600; color: #e6ddd3; }
+.tariff .ro-length, .tariff .ro-count {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 7px;
+  background: #fff1;
+  border: 1px solid #fff5;
+  border-radius: 5px;
+  color: var(--chalk);
+}
+.tariff .ro-length { position: relative; }
+.tariff .ro-length span { position: absolute; right: 14px; color: #cec5bc; pointer-events: none; }
+.tariff input {
+  display: block;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 660;
+  font-size: max(16px, 1.12rem);
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 42px 0 14px;
+  border-radius: 5px;
+  appearance: textfield;
+  scroll-margin-block: 72px;
+}
+.tariff .ro-count input { padding: 0; text-align: center; }
+.tariff input::-webkit-outer-spin-button, .tariff input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.tariff :is(.ro-count, .ro-length):has(input:focus) { outline: 2px solid var(--copper); outline-offset: 2px; }
+.tariff :is(.ro-count, .ro-length):has(input:invalid) { border-color: #ff9a84; }
+.tariff [data-rate] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 48px;
+  flex: none;
+  border-radius: 4px;
+  color: var(--copper);
+}
+.tariff .ro-count button { width: 30%; }
+.tariff [data-rate="remove"] { color: #cec5bc; }
+.tariff [data-rate="add"] { gap: 8px; font-size: .97rem; font-weight: 680; margin-block: 3px 8px; }
+.tariff [data-rate]:disabled { color: #fff6; cursor: default; }
+.tariff [data-rate]:focus-visible { outline-offset: -2px; }
+.tariff .ro-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-block: 3px; color: #d7cfc5; }
+.tariff .ro-line strong { white-space: nowrap; color: var(--chalk); font-weight: 650; }
+.tariff .price-saving, .tariff .price-saving strong { color: var(--copper); }
+.tariff .price-total {
+  border-top: 1px solid #fff3;
+  padding-top: 13px;
+  margin-top: 13px;
+  font-size: clamp(1.13rem, 1.4vw, 1.45rem);
+  color: var(--chalk);
+  letter-spacing: -.035em;
+}
+.tariff .price-total strong { font-size: 1.4em; line-height: 1.2; }
+.tariff .ro-note { color: #ffb79d; margin-top: 0; }
+.tariff .btn.primary { margin-top: 17px; width: 100%; max-width: none; }
+.tariff .btn + p { margin-top: 14px; font-size: .94rem; line-height: 1.55; }
+.other summary { padding-right: 5px; }
+.other dt, .other dd { display: flex; align-items: center; }
+.other dt { gap: clamp(10px, 1.5vw, 22px); }
+.other dd { justify-content: flex-end; white-space: nowrap; }
+.other dt svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .tariff button.ro-icon:hover:enabled { background: #fff2; }
+  .tariff [data-rate="add"]:hover, .prices .measure button:hover { color: var(--chalk); }
+}
+@media (max-width: 740px) {
+  .prices .quote-guide h2 { font-size: clamp(2rem, 9.5vw, 3.8rem); margin-bottom: 15px; }
+  .prices .quote { gap: 22px; }
+  .prices .measure { margin-block: 12px 21px; }
+  .prices .measure button { padding-inline: 10px; }
+  .prices .quote figure { padding: 0; }
+  .prices .quote figcaption { font-size: .94rem; }
+  .tariff .price-line { padding-bottom: 12px; margin-bottom: 13px; }
+  .tariff .price-total { margin-top: 10px; padding-top: 11px; }
+  .tariff .btn.primary { margin-top: 12px; }
+  .tariff [data-rate="add"] { margin-block: 0 4px; }
+  .other dt svg { width: 28px; height: 28px; }
+}
+@media (max-width: 659px) and (orientation: landscape) {
+  .prices .quote { grid-template-columns: minmax(0,1fr); }
+  .prices .quote figure { max-width: 390px; }
+}
+@container (max-width: 355px) {
+  .tariff .ro-item { gap: 6px; }
+  .tariff .ro-item > div { min-width: 134px; }
+  .tariff .ro-item label { font-size: .88rem; }
+  .tariff .ro-length span { right: 7px; }
+  .tariff .ro-length input { padding-inline: 7px 30px; }
+  .tariff .btn.primary { padding-inline: 10px; }
+  .tariff .price-total { flex-wrap: wrap; }
+  .tariff .price-total strong { margin-left: auto; }
+}
+@container (max-width: 274px) {
+  .tariff .ro-item > div { min-width: 126px; }
+  .tariff .ro-item { gap: 3px; }
+  .tariff .ro-length input { font-size: 16px; }
+}

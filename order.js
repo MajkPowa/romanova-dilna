@@ -156,8 +156,8 @@
     csv:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5', copy:'M8 8h12v13H8zM15 5V3H4v13h1'
   };
   const icon = key => key ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>` : '';
-  const btn = (act, label, style='sub', glyph='', attrs='') =>
-    `<button class="ro-${style}" type="button" data-ro="${act}" ${attrs}>${['back','plus'].includes(glyph) ? icon(glyph)+label : label+icon(glyph)}</button>`;
+  const btn = (act, label, style='sub', glyph='', attrs='', group='ro') =>
+    `<button class="ro-${style}" type="button" data-${group}="${act}" ${attrs}>${['back','plus'].includes(glyph) ? icon(glyph)+label : label+icon(glyph)}</button>`;
   const submit = (label, glyph='forward') => `<button type="submit" class="ro-main">${label}${icon(glyph)}</button>`;
   const actions = html => `<div class="ro-actions">${html}</div>`;
   const note = html => `<p class="ro-note">${html}</p>`;
@@ -214,19 +214,25 @@
     if (!raw && field.value) field.setCustomValidity('Vyplňte prosím toto pole.');
     return valid ? amount : NaN;
   }
-  function rows() {
-    return draft.items.map((item, i) => `<div class="ro-item">
+  const quote = document.querySelector('#price-calc');
+  const measure = document.querySelector('.measure button');
+  let activeRow = 0;
+  function rows(inline=false) {
+    const prefix = inline ? 'price-' : '';
+    const control = (action, i, label) => btn(action,'','icon',action==='remove'?'close':action,
+      `data-i="${i}" aria-label="${label} ${i+1}"`,inline?'rate':'ro');
+    return draft.items.map((item, i) => `<div class="ro-item" data-row="${i}">
       <label>Délka ostří
-        <span class="ro-length"><input required type="text" inputmode="decimal" data-min="0.1" data-max="100" data-precision="1" value="${escape(String(item.cm).replace('.',','))}" name="cm-${i}" aria-label="Délka ostří v centimetrech, řádek ${i+1}"><span>cm</span></span>
+        <span class="ro-length"><input required type="text" inputmode="decimal" data-min="0.1" data-max="100" data-precision="1" value="${escape(String(item.cm).replace('.',','))}" name="${prefix}cm-${i}" aria-label="Délka ostří v centimetrech, řádek ${i+1}"><span>cm</span></span>
       </label>
-      <div><label for="ro-n${i}">Počet kusů</label>
+      <div><label for="${prefix}ro-n${i}">Počet kusů</label>
         <div class="ro-count">
-          ${btn('minus','','icon','minus',`data-i="${i}" aria-label="Odebrat kus na řádku ${i+1}"`)}
-          <input required type="number" inputmode="numeric" min="1" max="99" value="${item.qty}" name="qty-${i}" id="ro-n${i}">
-          ${btn('plus','','icon','plus',`data-i="${i}" aria-label="Přidat kus na řádku ${i+1}"`)}
+          ${control('minus',i,'Odebrat kus na řádku')}
+          <input required type="number" inputmode="numeric" min="1" max="99" value="${escape(item.qty)}" name="${prefix}qty-${i}" id="${prefix}ro-n${i}" aria-label="Počet kusů, řádek ${i+1}">
+          ${control('plus',i,'Přidat kus na řádku')}
         </div>
       </div>
-      ${draft.items.length > 1 ? btn('remove','','icon','close',`data-i="${i}" aria-label="Odstranit řádek ${i+1}"`) : ''}
+      ${draft.items.length > 1 ? control('remove',i,'Odstranit řádek') : ''}
     </div>`).join('');
   }
   function measureGuide() {
@@ -258,22 +264,97 @@
       </form>`);
     recalc();
   }
-  function recalc() {
+  // Both entry points edit the same draft, including the discount across lengths.
+  function recalc(root=dlg) {
     let valid = true;
-    draft.items.forEach((item, i) => {
-      const cm = select(`[name="cm-${i}"]`), n = select('#ro-n'+i);
+    root.querySelectorAll('.ro-item').forEach((row, i) => {
+      const item = draft.items[i];
+      const cm = row.querySelector('.ro-length input'), n = row.querySelector('.ro-count input');
       const length = decimal(cm);
       item.cm = cm.value;
       item.qty = n.value;
       if (!cm.validity.valid || !n.validity.valid) valid = false;
       else { item.cm = length; item.qty = n.valueAsNumber; }
-      select(`[data-ro="minus"][data-i="${i}"]`).disabled = n.value <= 1;
-      select(`[data-ro="plus"][data-i="${i}"]`).disabled = n.value >= 99;
+      const [minus, plus] = row.querySelectorAll('.ro-count button');
+      minus.disabled = n.value <= 1;
+      plus.disabled = n.value >= 99;
     });
-    select('#ro-bill').innerHTML = valid ? bill(draft,'Odhad ceny') :
-      note('Délku zadejte v rozmezí 0,1 až 100 cm s přesností na milimetry a počet od 1 do 99 kusů.');
+    const hint = note('Délku zadejte v rozmezí 0,1 až 100 cm s přesností na milimetry a počet od 1 do 99 kusů.');
+    if (root===quote) {
+      updateMeasure();
+      quote.querySelector('#price-summary').innerHTML = valid ? quoteSummary() : hint;
+      return valid;
+    }
+    select('#ro-bill').innerHTML = valid ? bill(draft,'Odhad ceny') : hint;
     showTotal();
+    return valid;
   }
+  function editRow(root, action, i) {
+    if (action==='plus' || action==='minus') {
+      const field = root.querySelector(`[data-row="${i}"] .ro-count input`);
+      if (action==='plus') field.stepUp(); else field.stepDown();
+      if (root===quote) activeRow = i;
+      return recalc(root);
+    }
+    if (action==='add') draft.items.push({cm:12,qty:1});
+    else draft.items.splice(i,1);
+    const inline = root===quote;
+    const focus = action==='add' ? draft.items.length-1 : Math.min(i,draft.items.length-1);
+    root.querySelector(inline?'#price-rows':'#ro-rows').innerHTML = rows(inline);
+    if (inline) activeRow = focus;
+    recalc(root);
+    const field = root.querySelector(`[data-row="${focus}"] .ro-length input`);
+    field.focus();
+    field.select();
+  }
+  function quoteSummary() {
+    const fee = costs(draft.items);
+    return line(`Broušení · ${fee.qty} ks`,money(fee.raw)) +
+      (fee.discount ? line('Sleva 10 %','−'+money(fee.discount),'price-saving') : line('Sleva od 6 kusů','10 %')) +
+      line('Doprava zpět (odhad)',money(SHIPPING)) +
+      line('Odhad ceny',money(due(draft)),'price-total');
+  }
+  function updateMeasure() {
+    const cm = quote.elements['price-cm-'+activeRow];
+    const label = cm.validity.valid ? local.format(decimal(cm))+' cm' : '– cm';
+    measure.querySelector('span').textContent = label;
+    measure.setAttribute('aria-label',`Upravit délku ostří, řádek ${activeRow+1}, ${label}`);
+  }
+  function syncQuote() {
+    activeRow = Math.min(activeRow,draft.items.length-1);
+    quote.querySelector('#price-rows').innerHTML = rows(true);
+    recalc(quote);
+  }
+  measure.addEventListener('click', () => {
+    const input = quote.elements['price-cm-'+activeRow];
+    input.focus();
+    input.select();
+  });
+  quote.addEventListener('focusin', ({target}) => {
+    const row = target.closest('.ro-item');
+    if (!row) return;
+    activeRow = Number(row.dataset.row);
+    updateMeasure();
+  });
+  quote.addEventListener('input', () => recalc(quote));
+  quote.addEventListener('click', ({target}) => {
+    const button = target.closest('[data-rate]');
+    if (button) editRow(quote,button.dataset.rate,Number(button.dataset.i));
+  });
+  quote.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!recalc(quote)) return quote.reportValidity();
+    if (db.paused) return paused();
+    current = null;
+    admin = false;
+    query = filter = '';
+    address();
+    opener = quote.querySelector('[type=submit]');
+  });
+  document.addEventListener('roman:capacity', () => {
+    quote.querySelector('.btn span').textContent = db.paused ? 'Příjem objednávek pozastaven' : 'Pokračovat k doručení';
+  });
+  syncQuote();
   function address() {
     const field = (id, label, attrs='') => `<label>${label}<input required maxlength="120" name="${id}" value="${escape(draft[id])}" ${attrs}></label>`;
     view('address','02 / 03   Doručení','Kam nože vrátím?',`
@@ -508,7 +589,7 @@
     }
     const o = current;
     switch(form.dataset.form) {
-      case 'knives': recalc(); return address();
+        case 'knives': return recalc() ? address() : form.reportValidity();
       case 'address':
         for (const [k,v] of Object.entries(values)) draft[k] = v.trim();
         return review();
@@ -543,19 +624,8 @@
     switch(action) {
       case 'close': return dlg.close();
       case 'knives': return knives();
-      case 'add': case 'remove': {
-        if (action==='add') draft.items.push({cm:12,qty:1});
-        else draft.items.splice(Number(i),1);
-        select('#ro-rows').innerHTML = rows();
-        recalc();
-        const focus = action==='add' ? draft.items.length-1 : Math.min(Number(i),draft.items.length-1);
-        return select(`[name="cm-${focus}"]`).focus();
-      }
-      case 'plus': case 'minus': {
-        const field = select('#ro-n'+i);
-        if (action==='plus') field.stepUp(); else field.stepDown();
-        return recalc();
-      }
+      case 'add': case 'remove': case 'plus': case 'minus':
+        return editRow(dlg,action,Number(i));
       case 'sample':
         Object.assign(draft,example);
         for (const [k,v] of Object.entries(example)) {
@@ -624,6 +694,7 @@
   });
   dlg.addEventListener('close', () => {
     if (dlg.open) return;
+    syncQuote();
     if (routes.includes(location.hash.slice(1))) {
       try { history.replaceState(history.state,'',location.href.split('#')[0]); }
       catch { location.hash=''; }
