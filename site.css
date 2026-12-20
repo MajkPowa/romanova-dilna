@@ -366,6 +366,14 @@ picture{display:contents}
 @media(min-width:741px) and (max-width:950px){.loose .film-content{padding-top:calc(var(--nav) + 32px)}}
 
 @media(min-width:951px){.top #menu a{min-width:44px;text-align:center}}
+/* Keep the order action and menu reachable with enlarged system fonts. */
+@media(max-width:420px){
+  .bar .word{font-size:clamp(4.7vw,1rem,4.85vw)}
+  .bar .nav-actions .btn{font-size:min(.875rem,4.15vw)}
+}
+@media(max-width:340px){
+  .bar .nav-actions .btn{font-size:min(.875rem,4.08vw)}
+}
 
 .demo-label{font-size:.73rem;letter-spacing:.06em;text-transform:none;border-left:1px solid currentColor;padding-left:12px}
 @media(max-width:385px){.film .eyebrow{gap:7px;letter-spacing:.07em}.film .eyebrow .rule{display:none}.demo-label{padding-left:7px}}
