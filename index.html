@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#14100d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Romanova dílna • Brousíme nože | Ukázka</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://majkpowa.github.io/romanova-dilna/">
+  <meta property="og:title" content="Romanova dílna • Brousíme nože">
+  <meta property="og:description" content="Od ostří k prvnímu řezu. Prohlédněte si návrh webu a vyzkoušejte kalkulaci broušení.">
+  <meta property="og:image" content="https://majkpowa.github.io/romanova-dilna/nahled.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Broušení kuchyňských nožů v Jílovém u Prahy. Spočítejte si cenu a zjistěte, jak nože poslat Romanovi. Nezávazná ukázka návrhu webu.">
+  <link rel="icon" href="assets/znak.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+<svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 52 46">
+    <path d="M1 41C7 30 17 21 29 13L36 21C25 31 12 39 1 41ZM31 11L43 1C47-1 51 3 48 7L37 18Z" fill="currentColor"/>
+    <path d="M11 5q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7ZM39 26q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m-4.5-17.5 9 5V13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8m-8 5h.2m3.7 0h.2m3.7 0h.2m-8 5h.2m3.7 0h.2m3.7 0h.2"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12C-1 6 7 0 12 6c5-6 13 0 8.5 6Z"/></symbol>
+</svg>
+<a class="skip" href="#obsah">Přejít na obsah</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="word" href="#uvod" aria-label="Brousíme nože, úvod"><svg aria-hidden="true"><use href="#brand"/></svg>Brousíme nože</a>
+    <nav id="menu" aria-label="Hlavní navigace">
+      <a href="#postup">Jak to funguje</a><a href="#cenik">Ceník</a><a href="#pribeh">Můj příběh</a><a href="#zakazky" data-open="zakazky">Moje zakázka</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="send btn" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#box"/></svg><span>Poslat nože</span></a>
+      <button class="toggle" type="button" aria-expanded="false" aria-label="Otevřít navigaci" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu-shade" hidden></div>
+<main id="obsah">
+  <div id="uvod">
+    <section class="film" aria-label="Z Romanovy dílny">
+      <div class="screen" aria-hidden="true">
+        <picture>
+          <source media="(max-width:740px) and (orientation:portrait)" srcset="assets/phone/film/000.webp">
+          <img src="assets/film/000.webp" alt="" fetchpriority="high" width="1600" height="900" id="poster">
+        </picture>
+        <canvas hidden></canvas>
+      </div>
+      <div class="wrap film-content">
+        <div class="intro">
+          <div class="eyebrow"><span class="rule"></span>Roman <span class="divider">/</span> Jílové u Prahy <span class="demo-label">Ukázka</span></div>
+          <div class="scenes">
+            <div class="scene active">
+              <h1>Vaše nože,<br>znovu ostré<span>.</span></h1>
+              <p>Pošlete mi své kuchyňské nože. V&nbsp;dílně v&nbsp;Jílovém je nabrousím a&nbsp;pošlu zpátky až k&nbsp;vám domů.</p>
+            </div>
+            <div class="scene" aria-hidden="true">
+              <h2>Ocel<br>a voda<span>.</span></h2>
+              <p>Každé ostří si nejdřív prohlédnu. Brousím pomalu, na&nbsp;brusce chlazené vodou, aby se čepel nepřehřála.</p>
+            </div>
+            <div class="scene" aria-hidden="true">
+              <h2>Poslední<br>tah<span>.</span></h2>
+              <p>Podle potřeby ostří doladím na&nbsp;kameni. Nejradši mám ten okamžik, kdy nůž zase krájí zlehka.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#box"/></svg>Objednat broušení</a>
+            <a class="textlink" href="#cenik"><span class="long-label">Prohlédnout ceník</span><span class="short-label">Ceník</span></a>
+          </div>
+          <p hidden class="notice">Příjem zakázek je teď pozastavený.</p>
+        </div>
+        <div class="film-foot">
+          <a class="explore" href="#pribeh"><span class="circle"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>Můj příběh</a>
+          <div class="controls" role="group" aria-label="Záběry z dílny">
+            <span class="chapter" aria-live="polite">Kuchyňský nůž</span>
+            <span class="ticks" aria-hidden="true"><span class="n">01</span><span class="track"><span></span></span>03</span>
+            <button type="button" class="circle prev" aria-label="Předchozí záběr"><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></button>
+            <button type="button" class="circle next" aria-label="Další záběr"><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="story" id="pribeh">
+    <div class="wrap split">
+      <div class="portrait"><picture><source media="(max-width:740px)" srcset="assets/phone/hands.webp"><img src="assets/hands.webp" alt="Ilustrační záběr rukou při dokončování ostří na mokrém kameni" width="1122" height="1402" loading="lazy" decoding="async"></picture></div>
+      <div class="copy">
+        <div class="eyebrow"><span class="rule"></span>Můj příběh</div>
+        <h2>Jsem Roman<span>.</span></h2>
+        <p class="lead">Mám rád ten první řez do rajčete. Zůstane po něm tenký plátek a&nbsp;na prkénku skoro žádná šťáva.</p>
+        <p>Broušení je můj koníček. V&nbsp;Jílovém u&nbsp;Prahy mám malou dílnu, kde vašim nožům vracím ostří. U&nbsp;některých stačí pár tahů, jiné potřebují víc času.</p>
+        <p>Na broušení si vyhrazuji volné chvíle. Beru si jen tolik nožů, kolika se můžu pořádně věnovat. Proto vám vždycky nejdřív potvrdím, že můžete balíček poslat.</p>
+        <div class="family"><svg aria-hidden="true" class="icon"><use href="#heart"/></svg><p>Při placení můžete přidat něco pro mou rodinu. Když zůstanete u&nbsp;ceny za broušení, dám si na vašich nožích stejně záležet.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="steps" id="postup">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow"><span class="rule"></span>Jak to funguje</div>
+        <h2>Z vaší kuchyně<br>do dílny a zpět<span>.</span></h2>
+        <div class="stages">
+          <details open><summary><span>01</span>Změříte ostří<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Změřte čepel od špičky po patu ostří. Do objednávky zadejte délku a počet nožů. Hned uvidíte cenu. Počkejte, až vám zakázku potvrdím.</p></details>
+          <details><summary><span>02</span>Pošlete balíček<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Po potvrzení dostanete adresu, kód zakázky a návod k zabalení. Každé ostří chraňte zvlášť. Do pevné krabice přiložte kód a vyplňte volné místo.</p></details>
+          <details><summary><span>03</span>Nabrousím nože<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Dám vám vědět, že balíček dorazil. Nože přeměřím. Kdyby se cena změnila, počkám na váš souhlas. Pak se pustím do broušení.</p></details>
+          <details><summary><span>04</span>Dostanete je zpět<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+            <p>Zaplatíte, až bude hotovo. Příspěvek pro rodinu je čistě na vás. Po zaplacení pošlu nože na zadanou adresu a přidám číslo zásilky k vaší zakázce.</p></details>
+        </div>
+      </div>
+      <div class="products" aria-hidden="true">
+        <img class="active" src="assets/cepel.webp" srcset="assets/phone/cepel.webp 800w, assets/cepel.webp 1344w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="" loading="lazy">
+        <img src="assets/balicek.webp" srcset="assets/phone/balicek.webp 800w, assets/balicek.webp 1344w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="" loading="lazy">
+        <img src="assets/kamen.webp" srcset="assets/phone/kamen.webp 800w, assets/kamen.webp 1344w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="" loading="lazy">
+        <img src="assets/nuz.webp" srcset="assets/phone/nuz.webp 1000w, assets/nuz.webp 2000w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+  <section id="cenik" class="prices">
+    <div class="wrap">
+      <div class="eyebrow"><span class="rule"></span>Ceník broušení</div>
+      <h2>Kuchyňské nože<span>.</span></h2>
+      <div class="quote split">
+        <figure>
+          <img src="assets/nuz.webp" srcset="assets/phone/nuz.webp 1000w, assets/nuz.webp 2000w" sizes="(max-width:740px) min(86vw, 390px), 42vw" decoding="async" alt="Kuchyňský nůž s dřevěnou rukojetí, měří se pouze čepel" loading="lazy" width="3000" height="640">
+          <div class="measure"><span>20 cm</span></div>
+          <figcaption>Příklad měření od špičky k&nbsp;patě ostří. Nůž na obrázku vyjde na 100&nbsp;Kč.</figcaption>
+        </figure>
+        <div class="tariff">
+          <div class="price-line"><span>Ocel i keramika</span><strong>5 Kč / cm</strong></div>
+          <div class="price-line"><span>Od 6 kusů</span><strong>−10 %</strong></div>
+          <div class="price-line"><span>Doprava zpět <small>odhad</small></span><strong>139 Kč</strong></div>
+          <p>Odeslání do dílny si hradíte sami. Slevu počítám z&nbsp;ceny broušení.</p>
+          <a class="btn primary" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#calc"/></svg>Spočítat cenu</a>
+        </div>
+      </div>
+      <details class="other">
+        <summary>Další nástroje a opravy<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <p>Na ostatních nástrojích se domluvíme po telefonu. Online objednávka je určená pro kuchyňské nože.</p>
+        <dl>
+          <dt>Lovecké a outdoorové nože</dt><dd>10 Kč / cm</dd>
+          <dt>Oprava ulomené špičky</dt><dd>80 Kč</dd>
+          <dt>Sekera</dt><dd>120 Kč</dd>
+          <dt>Ploché dláto nebo nůž do hoblíku</dt><dd>80 Kč</dd>
+          <dt>Nůžky pro domácnost</dt><dd>80 Kč</dd>
+          <dt>Zahradnické, krejčovské, kadeřnické a další nůžky</dt><dd>140 Kč</dd>
+          <dt>Nůžky na živý plot</dt><dd>180 Kč</dd>
+          <dt>Elektrický plotostřih</dt><dd>5 Kč / zub</dd>
+          <dt>Lišta do sekačky s vyvážením</dt><dd>100 Kč</dd>
+          <dt>Pilový řetěz</dt><dd>3 Kč / zub</dd>
+          <dt>Seřízení omezovačů</dt><dd>30 Kč</dd>
+        </dl><p>Chirurgické nástroje nebrousím.</p>
+      </details>
+    </div>
+  </section>
+  <section class="end">
+    <picture><source media="(max-width:740px) and (orientation:portrait)" srcset="assets/phone/tomato.webp"><img src="assets/tomato.webp" alt="" loading="lazy" decoding="async" width="1942" height="809"></picture>
+    <div class="wrap">
+      <h2>Zase krájí<br>zlehka<span>.</span></h2>
+      <a class="btn primary" href="#objednat" data-open="objednat"><svg class="icon" aria-hidden="true"><use href="#box"/></svg>Objednat broušení</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="word" href="#uvod"><svg aria-hidden="true"><use href="#brand"/></svg>Brousíme nože</a>
+      <div><b>Roman</b><br>Jílové u Prahy</div>
+      <div>Ukázka webu<br>Objednávky se neodesílají</div>
+      <a href="#zakazky" data-open="zakazky" class="textlink">Moje zakázka</a>
+    </div>
+    <div class="foot-base"><span>Ukázkový provoz · Ilustrační záběry · Objednávky a platby jsou simulované.</span>
+      <a href="#platba" data-open="platba">Ukázka platby</a><a href="#sprava" data-open="sprava">Ukázka správy</a>
+    </div>
+  </div>
+</footer>
+<script src="order.js"></script>
+<script src="site.js"></script>
+</body></html>

@@ -1,0 +1,352 @@
+/* Klidný formulář ve stejné rodině písma jako úvod. */
+html:has(.ro-dialog[open]) { overflow: hidden; }
+dialog.ro-dialog {
+  --ro-paper: #f4f1ea;
+  --ro-ink: #211e19;
+  --ro-copper: #ad512b;
+  --ro-accent: #93401e;
+  --ro-muted: #645e56;
+  --ro-rule: #cfc8ba;
+  --ro-edge: #8d8274;
+  --ro-pad: clamp(20px, 5vw, 46px);
+  color-scheme: light;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 32px));
+  height: max-content;
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  margin: auto;
+  background: var(--ro-paper);
+  color: var(--ro-ink);
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  letter-spacing: -.012em;
+  text-align: left;
+  text-transform: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.ro-dialog.ro-wide { width: min(760px, calc(100vw - 32px)); }
+.ro-dialog::backdrop { background: rgb(20 16 11 / 65%); backdrop-filter: blur(7px); }
+.ro-dialog * { box-sizing: border-box; min-width: 0; font-style: normal; }
+.ro-dialog [hidden] { display: none; }
+.ro-dialog :where(form, label, button, input, select, fieldset, legend, p, h2, h3, ol, details, summary) {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: inherit;
+}
+.ro-dialog .ro-head {
+  display: flex;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 1;
+  padding: 8px calc(var(--ro-pad) - 12px) 8px var(--ro-pad);
+  border-bottom: 1px solid var(--ro-rule);
+  background: var(--ro-paper);
+}
+.ro-dialog .ro-tag {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 750;
+  color: var(--ro-accent);
+}
+.ro-dialog .ro-inner { padding: clamp(20px,4.5vh,38px) var(--ro-pad) 24px; }
+.ro-dialog h2 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  outline: 0;
+}
+.ro-dialog h3, .ro-dialog legend {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 24px 0 6px;
+  letter-spacing: -.025em;
+}
+.ro-dialog legend { padding-top: 20px; }
+.ro-dialog p { max-width: none; line-height: 1.55; }
+.ro-dialog strong { font-weight: 720; }
+.ro-dialog ol { margin: 14px 0 0; padding: 0 0 0 22px; }
+.ro-dialog li { margin-bottom: 8px; }
+.ro-dialog .ro-note, .ro-dialog .ro-demo { color: var(--ro-muted); font-size: 14px; margin-top: 10px; }
+.ro-dialog .ro-demo { margin-top: 24px; font-size: 12px; }
+.ro-dialog .ro-warn { margin-bottom: 18px; color: var(--ro-accent); font-weight: 700; }
+.ro-dialog button, .ro-dialog summary, .ro-dialog select { cursor: pointer; }
+.ro-dialog button, .ro-dialog .ro-choices span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--ro-ink);
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  white-space: normal;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.ro-dialog button svg { flex: 0 0 20px; color: inherit; }
+.ro-dialog button:disabled { opacity: .46; cursor: default; }
+.ro-dialog button.ro-main { background: var(--ro-copper); color: #fff; }
+.ro-dialog button.ro-sub { border-color: var(--ro-edge); }
+.ro-dialog button.ro-icon { width: 44px; min-height: 44px; padding: 0; flex: 0 0 auto; }
+.ro-dialog button.ro-text {
+  color: var(--ro-accent);
+  padding: 8px 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+.ro-dialog .ro-capacity, .ro-dialog .ro-actions {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 28px 0 6px;
+}
+.ro-dialog .ro-capacity { margin: 0 0 28px; }
+.ro-dialog .ro-actions > :only-child { flex: 1; }
+.ro-dialog :is(input, select, button, summary) { scroll-margin-block: 84px 18px; }
+.ro-dialog :is(input, select, button, summary):focus-visible, .ro-dialog .ro-choices input:focus-visible+span {
+  outline: 2px solid var(--ro-accent);
+  outline-offset: 3px;
+}
+.ro-dialog label { display: block; font-size: 14px; line-height: 1.5; font-weight: 700; }
+.ro-dialog input:not([type="radio"]), .ro-dialog select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ro-edge);
+  border-radius: 3px;
+  background: #fffdf8;
+  min-height: 48px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  margin-top: 6px;
+}
+.ro-dialog input::placeholder { color: var(--ro-muted); opacity: 1; }
+.ro-dialog input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.ro-dialog input::-webkit-inner-spin-button, .ro-dialog input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.ro-dialog .ro-fields, .ro-dialog .ro-search, .ro-dialog .ro-address {
+  display: grid;
+  gap: 14px;
+}
+.ro-dialog .ro-search { grid-template-columns: 1.4fr 1fr; }
+.ro-dialog .ro-address { grid-template-columns: 1fr 30%; }
+.ro-dialog #ro-rows { margin-top: 12px; }
+.ro-dialog .ro-item { display: flex; align-items: flex-end; gap: 14px; margin: 0 0 10px; }
+.ro-dialog .ro-item > label { flex: 1 1 50%; }
+.ro-dialog .ro-item > div { flex: 1 1 50%; min-width: 144px; }
+.ro-dialog .ro-length { position: relative; display: block; }
+.ro-dialog .ro-length input { padding-right: 40px; }
+.ro-dialog .ro-length span { position: absolute; top: 50%; transform: translateY(-50%); right: 12px; color: var(--ro-muted); }
+.ro-dialog .ro-count {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  border: 1px solid var(--ro-edge);
+  border-radius: 3px;
+  background: #fffdf8;
+  margin-top: 6px;
+}
+.ro-dialog .ro-count input { padding: 0; margin: 0; min-height: 46px; border: 0; text-align: center; }
+.ro-dialog .ro-count input:focus-visible { outline-offset: -3px; }
+.ro-dialog .ro-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ro-dialog .ro-line > strong { white-space: nowrap; }
+.ro-dialog .ro-accent { color: var(--ro-accent); }
+.ro-dialog .ro-bill { margin: 18px 0 12px; padding-top: 16px; border-top: 1px solid var(--ro-rule); }
+.ro-dialog .ro-total { margin-top: 14px; font-size: 18px; font-weight: 650; letter-spacing: -.025em; flex-wrap: wrap; }
+.ro-dialog .ro-total strong { font-size: 29px; font-weight: 620; line-height: 1.25; letter-spacing: -.045em; }
+.ro-dialog .ro-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.ro-dialog .ro-choices label { position: relative; flex: 1 0 auto; cursor: pointer; }
+.ro-dialog .ro-choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ro-dialog .ro-choices span { display: flex; padding-inline: 12px; border: 1px solid var(--ro-edge); }
+.ro-dialog .ro-choices input:checked+span { color: var(--ro-paper); background: var(--ro-ink); border-color: var(--ro-ink); }
+.ro-dialog details { margin-top: 12px; border-top: 1px solid var(--ro-rule); }
+.ro-dialog summary { font-weight: 680; padding: 16px 0 10px; }
+.ro-dialog details.ro-guide { color: var(--ro-accent); margin: 0; border-top: 0; }
+.ro-dialog .ro-guide summary { font-size: 14px; padding: 12px 0; }
+.ro-dialog .ro-guide svg { display: block; width: min(100%, 340px); margin: 8px auto; color: var(--ro-ink); }
+.ro-dialog .ro-guide p { margin-bottom: 20px; }
+.ro-dialog #ro-letter { white-space: pre-line; font-size: 15px; margin: 6px 0 16px; }
+.ro-dialog #ro-list { margin-top: 24px; border-top: 1px solid var(--ro-rule); }
+.ro-dialog .ro-record {
+  display: grid;
+  grid-template-columns: 1fr 1fr 20px;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--ro-rule);
+  border-radius: 0;
+  text-align: left;
+  padding: 16px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ro-dialog .ro-record span:nth-child(2) { text-align: right; }
+.ro-dialog .ro-record small { display: block; font-size: 13px; font-weight: 650; margin-bottom: 5px; color: var(--ro-accent); }
+@media (hover: hover) {
+  .ro-dialog .ro-main:hover { background: #8d3916; }
+  .ro-dialog :is(.ro-sub, .ro-icon, .ro-record):hover:not(:disabled), .ro-dialog .ro-choices input:not(:checked):hover+span { background: #e8e2d7; }
+  .ro-dialog .ro-text:hover { text-decoration: underline; text-underline-offset: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ro-dialog[open] { animation: ro-open .32s cubic-bezier(.4,0,.2,1); }
+  .ro-dialog .ro-inner { animation: ro-content .24s cubic-bezier(.4,0,.2,1); }
+  @keyframes ro-open { from { opacity: .4; transform: translateY(14px); } }
+  @keyframes ro-content { from { opacity: .55; transform: translateY(4px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro-dialog button, .ro-dialog .ro-choices span { transition: none; }
+}
+@media (pointer:coarse) {
+  dialog.ro-dialog {
+    inset-block: var(--ro-top, 0px) max(0px, calc(100dvh - var(--ro-height,100dvh) - var(--ro-top,0px)));
+    max-height: calc(var(--ro-height,100dvh) - 32px);
+  }
+}
+@media (max-width: 600px), (max-width: 1000px) and (max-height: 520px) {
+  dialog.ro-dialog[open] {
+    --ro-pad: clamp(16px,5vw,26px);
+    --ro-left: max(var(--ro-pad),env(safe-area-inset-left, 0px));
+    --ro-right: max(var(--ro-pad),env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    inset: var(--ro-top, 0) 0 auto;
+    width: 100%;
+    height: min(var(--ro-height, 100dvh), 100dvh);
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .ro-dialog::backdrop { backdrop-filter: none; }
+  .ro-dialog .ro-head {
+    position: relative;
+    flex: none;
+    padding: calc(5px + env(safe-area-inset-top,0px)) calc(var(--ro-right) - 8px) 5px var(--ro-left);
+  }
+  .ro-dialog[data-screen="knives"] { --ro-progress: 33.333%; }
+  .ro-dialog[data-screen="address"] { --ro-progress: 66.667%; }
+  .ro-dialog[data-screen="review"] { --ro-progress: 100%; }
+  .ro-dialog .ro-head::after {
+    content: "";
+    position: absolute;
+    inset: auto auto -1px 0;
+    height: 2px;
+    width: var(--ro-progress, 0%);
+    background: var(--ro-copper);
+  }
+  .ro-dialog .ro-inner {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(16px,3.2svh,32px) var(--ro-right) max(16px, env(safe-area-inset-bottom,0px)) var(--ro-left);
+  }
+  .ro-dialog .ro-inner:has(+.ro-actions) { padding-bottom: 16px; }
+  .ro-dialog :is(input, select, button, summary) { scroll-margin-block: 34px 14px; touch-action: manipulation; }
+  .ro-dialog .ro-choices label { touch-action: manipulation; }
+  .ro-dialog h2 { font-size: clamp(1.875rem,8vw,2.4rem); margin-bottom: 14px; }
+  .ro-dialog h3 { margin-top: 18px; }
+  .ro-dialog .ro-demo { margin-top: 18px; font-size: 13px; }
+  .ro-dialog .ro-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-top: 18px; }
+  .ro-dialog .ro-actions button { justify-content: center; text-align: center; }
+  .ro-dialog > .ro-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    flex: none;
+    padding: 12px var(--ro-right) max(12px,env(safe-area-inset-bottom,0px)) var(--ro-left);
+    margin: 0;
+    background: var(--ro-paper);
+    border-top: 1px solid var(--ro-rule);
+    gap: 9px clamp(12px,4vw,24px);
+  }
+  .ro-dialog > .ro-actions .ro-main { padding-inline: 8px; gap: 6px; }
+  .ro-dialog > .ro-actions .ro-text { order: -1; gap: 5px; }
+  .ro-dialog .ro-summary { grid-column: 1/-1; order: -2; }
+  .ro-dialog .ro-summary:empty { display: none; }
+  .ro-dialog .ro-summary .ro-total { margin: 0; font-size: 16px; }
+  .ro-dialog .ro-summary .ro-total strong { font-size: 24px; }
+  .ro-dialog .ro-bill { margin: 12px 0 8px; padding-top: 12px; }
+  .ro-dialog .ro-total { margin-top: 9px; }
+  .ro-dialog .ro-fields { gap: 12px; }
+  .ro-dialog .ro-capacity { margin-bottom: 16px; }
+  .ro-dialog .ro-capacity button { flex-grow: 1; }
+  .ro-dialog .ro-search { gap: 12px; }
+  .ro-dialog #ro-list { margin-top: 18px; }
+  .ro-dialog .ro-choices { display: grid; grid-template-columns: repeat(4,1fr); }
+  .ro-dialog .ro-choices label:last-child { grid-column: 1/-1; }
+  .ro-dialog .ro-choices span { padding-inline: 2px; font-size: 14px; }
+  .ro-dialog .ro-item { gap: 8px; }
+  .ro-dialog .ro-item > div { min-width: 130px; }
+  .ro-dialog .ro-record { gap: 8px; }
+  .ro-dialog .ro-line:not(.ro-total) { font-size: 15px; }
+  .ro-dialog.ro-short .ro-head { padding-block: env(safe-area-inset-top,0px) 0; }
+  .ro-dialog.ro-short .ro-inner { padding-top: 12px; }
+  .ro-dialog.ro-short > .ro-actions { padding-block: 6px max(6px,env(safe-area-inset-bottom,0px)); row-gap: 4px; }
+  .ro-dialog.ro-short .ro-summary .ro-total strong { font-size: 19px; }
+  .ro-dialog.ro-short .ro-main { min-height: 44px; padding-block: 8px; }
+  .ro-dialog.ro-short h2 { font-size: 26px; margin-bottom: 10px; }
+  /* At keyboard-only heights the focused field takes precedence over fixed bars. */
+  dialog.ro-dialog.ro-tiny[open] { overflow: auto; }
+  .ro-dialog.ro-tiny .ro-inner { flex: none; overflow: visible; }
+}
+@media (max-width: 519px) {
+  .ro-dialog .ro-search { grid-template-columns: 1fr; }
+  .ro-dialog .ro-address { grid-template-columns: 1fr max(96px,30%); }
+}
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 520px) {
+  .ro-dialog .ro-choices { grid-template-columns: repeat(5,1fr); }
+  .ro-dialog .ro-choices label:last-child { grid-column: auto; }
+  .ro-dialog .ro-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ro-dialog [data-form="proposal"] .ro-fields { grid-template-columns: 1fr; }
+  .ro-dialog .ro-capacity button { flex-grow: 0; }
+  .ro-dialog .ro-actions { display: flex; }
+  .ro-dialog > .ro-actions { display: flex; flex-wrap: nowrap; }
+  .ro-dialog > .ro-actions .ro-main { flex-grow: 1; max-width: 52%; }
+  .ro-dialog .ro-summary { order: 0; }
+  .ro-dialog .ro-summary .ro-total { justify-content: center; }
+  .ro-dialog > .ro-actions .ro-text { flex-shrink: 0; }
+  .ro-dialog :is(#ro-rows, .ro-bill) { margin-top: 6px; }
+}
+@media (max-width: 374px) {
+  dialog.ro-dialog[open] { --ro-pad: 14px; }
+  .ro-dialog .ro-item .ro-length input { padding-inline: 8px 32px; }
+  .ro-dialog .ro-length span { right: 7px; }
+  .ro-dialog .ro-choices { gap: 6px; }
+  .ro-dialog .ro-record { font-size: 14px; }
+  .ro-dialog > .ro-actions button { font-size: 14px; }
+  .ro-dialog > .ro-actions .ro-text svg { display: none; }
+  .ro-dialog .ro-capacity button { width: 100%; }
+}
